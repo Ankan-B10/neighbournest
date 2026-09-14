@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-primary: #E84F3A;
+  --color-brand-hover: #D33E2B;
+  --color-brand-dark: #0f172a;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Semantic Theme Tokens */
+  --color-dark-page: #0f1115;
+  --color-dark-surface-primary: #151922;
+  --color-dark-surface-secondary: #1b202a;
+  --color-dark-surface-elevated: #202631;
+  --color-dark-surface-hover: #222934;
+  --color-dark-surface-selected: #252c37;
+  --color-dark-border: #2a303b;
+  --color-dark-border-subtle: #252b35;
+  --color-dark-border-input: #2b323d;
+  --color-dark-input: #181d26;
+  --color-dark-text-primary: #f5f7fa;
+  --color-dark-text-secondary: #a9b0bc;
+  --color-dark-text-muted: #7f8794;
+  --color-dark-text-disabled: #5e6570;
+}
+
+:root {
+  --bg-page: #ffffff;
+  --surface-primary: #ffffff;
+  --surface-secondary: #f8fafc;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border-primary: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --input-bg: #ffffff;
+  --input-border: #e2e8f0;
+  color-scheme: light;
+}
+
+.dark, [data-theme="dark"] {
+  --bg-page: #0f1115;
+  --surface-primary: #151922;
+  --surface-secondary: #1b202a;
+  --surface-elevated: #202631;
+  --surface-hover: #222934;
+  --surface-selected: #252c37;
+  --border-primary: #2a303b;
+  --border-subtle: #252b35;
+  --text-primary: #f5f7fa;
+  --text-secondary: #a9b0bc;
+  --text-muted: #7f8794;
+  --text-disabled: #5e6570;
+  --input-bg: #181d26;
+  --input-border: #2b323d;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom Hide Scrollbar Utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide Next.js development indicator badge ('N' icon at bottom-left) */
+nextjs-portal,
+[data-nextjs-toast] {
+  display: none !important;
+}
+
+/* Print Optimization: Guarantee 1 single page without website spillage */
+@media print {
+  header,
+  nav,
+  footer,
+  aside,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .invoice-modal-overlay {
+    position: static !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .invoice-modal-container {
+    position: static !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  #neighbournest-printable-invoice {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 8mm 12mm !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+  }
+}
